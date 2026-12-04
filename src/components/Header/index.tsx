@@ -1,4 +1,4 @@
-// Header index.tsx
+// Header Section index.tsx
 import Logo from "@/assets/images/logo/logo.svg";
 import IconUser from "@/assets/images/icons/user.svg";
 import IconAbout from "@/assets/images/icons/about.svg";
@@ -7,7 +7,7 @@ import IconCart from "@/assets/images/icons/cart.svg";
 export const Header = () => {
   return (
     <div className="relative">
-      <header className="fixed top-0 left-0 right-0 z-10 mx-10">
+      <header className="fixed top-10 left-0 right-0 z-10 mx-10">
         <div className="bg-white max-w-330 mx-auto flex justify-between items-center py-4 px-6 rounded-2xl mt-4">
           <img src={Logo} alt="Logo SyntaxWear" className="w-32 md:w-36"/>
 
@@ -49,4 +49,4 @@ export const Header = () => {
     </div>
   );
 };
-// End of Header index.tsx
+// End of Header Section index.tsx
