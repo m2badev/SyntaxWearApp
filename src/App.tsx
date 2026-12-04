@@ -8,7 +8,7 @@ function App() {
   return (
     <>
     <Header />
-    <main className="py-10">
+    <main className="py-2">
       <Hero />
     </main>
     </>
