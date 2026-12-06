@@ -4,6 +4,7 @@
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { Categories } from './components/Categories';
+import { Gallery } from './components/Gallery';
 
 function App() {
   
@@ -14,6 +15,7 @@ function App() {
     <main className="py-2">
       <Hero />
       <Categories />
+      <Gallery />
     </main>
     </>
   )

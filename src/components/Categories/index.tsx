@@ -28,6 +28,7 @@ export const Categories = () => {
           <div className="relative">
             <Button variant="secondary">{category.name}</Button>
           </div>
+
         </div>
       ))}
     </section>

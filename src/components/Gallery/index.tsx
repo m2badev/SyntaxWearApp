@@ -1,12 +1,12 @@
 // Este componente exibe uma galeria de produtos utilizando um grid responsivo.
 // Cada card representa um produto ou modelo, com destaque para o principal.
 // O overlay do card principal exibe informações e botões de ação.
-import galeriaHomem from "../../assets/images/galeria-homem.jpg";
-import galeriaTenisRoxo from "../../assets/images/galeria-tenis-roxo.jpg";
-import galeriaModelo from "../../assets/images/galeria-modelo.jpg";
-import galeriaTenisColorido from "../../assets/images/galeria-tenis-colorido.jpg";
-import galeriaTenisBrancoPeto from "../../assets/images/galeria-tenis-branco-e-preto.jpg";
-import galeriaTenisCinza from "../../assets/images/galeria-tenis-cinza.jpg";
+import galeriaHomem from "../../assets/images/galeria/galeria-homem.jpg";
+import galeriaTenisRoxo from "../../assets/images/galeria/galeria-tenis-roxo.jpg";
+import galeriaModelo from "../../assets/images/galeria/galeria-modelo.jpg";
+import galeriaTenisColorido from "../../assets/images/galeria/galeria-tenis-colorido.jpg";
+import galeriaTenisBrancoPeto from "../../assets/images/galeria/galeria-tenis-branco-e-preto.jpg";
+import galeriaTenisCinza from "../../assets/images/galeria/galeria-tenis-cinza.jpg";
 import styles from "./Gallery.module.css";
 
 // Componente principal da galeria
