@@ -9,7 +9,9 @@ export const Header = () => {
     <div className="relative">
       <header className="fixed top-2 left-0 right-0 z-6 mx-6">
         <div className="bg-white max-w-330 mx-auto flex justify-between items-center py-2 px-4 rounded-2xl mt-2">
+          <a href="#">
           <img src={Logo} alt="Logo SyntaxWear" className="w-32 md:w-36"/>
+          </a>
 
           <nav className="hidden md:block">
             <ul className="flex gap-10">
