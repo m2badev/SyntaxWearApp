@@ -1,7 +1,7 @@
-import iconInstagram from "@/assets/images/icon-instagram.png";
-import iconFacebook from "@/assets/images/icon-facebook.png";
-import iconTikTok from "@/assets/images/icon-tiktok.png";
-import iconWhatsapp from "@/assets/images/icon-whatsapp.png";
+import iconInstagram from "@/assets/images/icons/instagram.svg";
+import iconFacebook from "@/assets/images/icons/facebook.svg";
+import iconTikTok from "@/assets/images/icons/tiktok.svg";
+import iconWhatsapp from "@/assets/images/icons/whatsapp.svg";
 
 const socialLinks = [
   { href: "#", icon: iconInstagram, name: "Instagram" },
