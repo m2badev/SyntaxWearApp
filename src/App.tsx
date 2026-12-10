@@ -1,27 +1,26 @@
 //
 // SyntaxWearApp App.tsx by M2BAdev Soluzioni
 //
-import { Header } from './components/Header';
-import { Hero } from './components/Hero';
-import { Categories } from './components/Categories';
-import { Gallery } from './components/Gallery';
-import { Footer } from './components/Footer'
 
-function App() {
-  
+import { RouterProvider, createRouter } from "@tanstack/react-router";
+import { routeTree } from "./routeTree.gen";
 
-  return (
-    <>
-    <Header />
-    <main className="py-2">
-      <Hero />
-      <Categories />
-      <Gallery />
-    </main>
-    <Footer />
-    </>
-  )
+const router = createRouter({ routeTree });
+
+declare module "@tanstack/react-router" {
+  interface Register {
+    router: typeof router;
+  }
 }
 
-export default App
+// Conteúdo visual da loja; a rota "/" monta este componente.
+function App() {
+  return (
+    <>
+      <RouterProvider router={router} />
+    </>
+  );
+}
+
+export default App;
 // End of SyntaxWearApp App.tsx

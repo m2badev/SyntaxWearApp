@@ -3,14 +3,15 @@ import Logo from "@/assets/images/logo/logo.svg";
 import IconUser from "@/assets/images/icons/user.svg";
 import IconAbout from "@/assets/images/icons/about.svg";
 import IconCart from "@/assets/images/icons/cart.svg";
+// import { Link } from "@tanstack/react-router";
 
 export const Header = () => {
   return (
     <div className="relative">
       <header className="fixed top-2 left-0 right-0 z-6 mx-6">
-        <div className="bg-white max-w-330 mx-auto flex justify-between items-center py-2 px-4 rounded-2xl mt-2">
+        <div className="bg-white text-black max-w-330 mx-auto flex justify-between items-center py-2 px-4 rounded-2xl mt-2">
           <a href="#">
-          <img src={Logo} alt="Logo SyntaxWear" className="w-32 md:w-36"/>
+            <img src={Logo} alt="Logo SyntaxWear" className="w-32 md:w-36" />
           </a>
 
           <nav className="hidden md:block">
@@ -30,19 +31,25 @@ export const Header = () => {
           <nav>
             <ul className="flex gap-4 md:gap-10">
               <li className="hidden md:block">
-                <a href="#">Nossas Lojas</a>
+                <a href="/stores">Nossas Lojas</a>
               </li>
               <li className="hidden md:block">
                 <a href="#">Sobre</a>
               </li>
               <li>
-                <a href="#"><img src={IconUser} alt="Ícone de login" /></a>
+                <a href="/sign-in">
+                  <img src={IconUser} alt="Ícone de login" />
+                </a>
               </li>
               <li>
-                <a href="#"><img src={IconAbout} alt="Ícone de sobre" /></a>
+                <a href="#">
+                  <img src={IconAbout} alt="Ícone de sobre" />
+                </a>
               </li>
               <li>
-                <a href="#"><img src={IconCart} alt="Ícone de carrinho" /></a>
+                <a href="#">
+                  <img src={IconCart} alt="Ícone de carrinho" />
+                </a>
               </li>
             </ul>
           </nav>
