@@ -1,5 +1,4 @@
-// RegisterForm/zod.ts
-// RegisterForm/zod.ts
+// RegisterForm/register-form.schema.ts
 import { z } from 'zod'
 import { isValidCPF } from '../../utils/isValidCPF'
 
@@ -20,7 +19,7 @@ export const registerSchema = z
       .string()
       .trim()
       .min(1, 'Campo de primeiro nome é obrigatório!')
-      .max(100, 'O primeiro nome deve ter no máximo 100 caracteres')
+      .max(50, 'O primeiro nome deve ter no máximo 50 caracteres')
       .regex(
         /^[A-Za-zÀ-ÖØ-öø-ÿ]+(?:[ '-][A-Za-zÀ-ÖØ-öø-ÿ]+)*$/,
         'Informe um primeiro nome válido'
@@ -37,14 +36,14 @@ export const registerSchema = z
         'Informe um sobrenome completo válido'
       ),
 
-    // Data de nascimento obrigatória e em formato válido
+    // Data de nascimento obrigatória no formato brasileiro dia/mês/ano
     birthDate: z
       .string()
       .trim()
       .min(1, 'Campo de data de nascimento é obrigatório!')
-      .regex(/^\d{4}-\d{2}-\d{2}$/, 'Informe uma data no formato válido')
+      .regex(/^\d{2}\/\d{2}\/\d{4}$/, 'Informe uma data no formato DD/MM/AAAA')
       .refine((value) => {
-        const [year, month, day] = value.split('-').map(Number)
+        const [day, month, year] = value.split('/').map(Number)
         const date = new Date(year, month - 1, day)
 
         // Comentário: garante dia, mês e ano reais, não apenas formato
@@ -74,13 +73,13 @@ export const registerSchema = z
     password: z
       .string()
       .min(1, 'Campo de senha é obrigatório!')
-      .regex(/^.{8,100}$/, 'A senha deve ter entre 8 e 100 caracteres'),
+      .regex(/^.{8,50}$/, 'A senha deve ter entre 8 e 50 caracteres'),
 
     // Confirmação com os mesmos limites da senha
     confirmPassword: z
       .string()
       .min(1, 'Campo de confirmação de senha é obrigatório!')
-      .regex(/^.{8,100}$/, 'A confirmação deve ter entre 8 e 100 caracteres'),
+      .regex(/^.{8,50}$/, 'A confirmação deve ter entre 8 e 50 caracteres'),
   })
   .refine((data) => data.password === data.confirmPassword, {
     // Confirmação precisa corresponder à senha
@@ -90,4 +89,4 @@ export const registerSchema = z
 
 export type RegisterFormData = z.infer<typeof registerSchema>
 
-// End of zod.ts
+// End of RegisterForm/register-form.schema.ts
