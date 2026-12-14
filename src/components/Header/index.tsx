@@ -3,27 +3,38 @@ import Logo from "@/assets/images/logo/logo.svg";
 import IconUser from "@/assets/images/icons/user.svg";
 import IconAbout from "@/assets/images/icons/about.svg";
 import IconCart from "@/assets/images/icons/cart.svg";
-// import { Link } from "@tanstack/react-router";
+import { Link } from "@tanstack/react-router";
 
 export const Header = () => {
   return (
     <div className="relative">
       <header className="fixed top-2 left-0 right-0 z-6 mx-6">
         <div className="bg-white text-black max-w-330 mx-auto flex justify-between items-center py-2 px-4 rounded-2xl mt-2">
-          <a href="#">
+          <Link to="/">
             <img src={Logo} alt="Logo SyntaxWear" className="w-32 md:w-36" />
-          </a>
+          </Link>
 
           <nav className="hidden md:block">
             <ul className="flex gap-10">
               <li>
-                <a href="#">Masculino</a>
+                <Link to="/products">
+                  Masculino
+                </Link>
               </li>
               <li>
-                <a href="#">Feminino</a>
+                <Link to="/products">
+                  Feminino
+                </Link>
               </li>
               <li>
-                <a href="#">Outlet</a>
+                <Link to="/products">
+                  Produtos
+                </Link>
+              </li>
+              <li>
+                <Link to="/products">
+                  Outlet
+                </Link>
               </li>
             </ul>
           </nav>

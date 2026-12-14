@@ -12,7 +12,7 @@ import MensCruiser from '@/assets/images/products/cruiser_blizzard_blizzard.webp
 export const products = [
     {
         id: 1,
-        name: 'Mens tree dasher 2',
+        name: 'Mens Tree Dasher 2',
         image: MensTreeDasher,
         price: 135,
         color: 'Natural Black/Royal blue',
@@ -20,7 +20,7 @@ export const products = [
     },
     {
         id: 2,
-        name: 'Mens tree runner nz',
+        name: 'Mens Tree Runner Nz',
         image: MensTreeRunnerNz,
         price: 110,
         color: 'Weathered Brown',
@@ -28,7 +28,7 @@ export const products = [
     },
     {
         id: 3,
-        name: 'Mens wool cruiser',
+        name: 'Mens Wool Cruiser',
         image: MensWoolCruiser,
         price: 100,
         color: 'Burgundy',
@@ -36,7 +36,7 @@ export const products = [
     },
     {
         id: 4,
-        name: 'Mens wool cruiser slip on',
+        name: 'Mens Wool Cruiser Slip On',
         image: MensWoolCruiserSlipOn,
         price: 95,
         color: 'Dark Grey',
@@ -44,7 +44,7 @@ export const products = [
     },
     {
         id: 5,
-        name: 'Mens wool cruiser waterproof',
+        name: 'Mens Wool Cruiser Waterproof',
         image: MensWoolCruiserWaterproof,
         price: 140,
         color: 'Natural Black',
@@ -52,7 +52,7 @@ export const products = [
     },
     {
         id: 6,
-        name: 'Mens wool runner nz waterproof',
+        name: 'Mens Wool Runner Nz Waterproof',
         image: MensWoolRunnerNzWaterproof,
         price: 150,
         color: 'Medium Grey',
@@ -60,7 +60,7 @@ export const products = [
     },
     {
         id: 7,
-        name: 'Mens wool runner nz mid waterproof',
+        name: 'Mens Wool Runner Nz Mid Waterproof',
         image: MensWoolRunnerNzMidWaterproof,
         price: 160,
         color: 'Natural Black',
@@ -68,7 +68,7 @@ export const products = [
     },
     {
         id: 8,
-        name: 'Mens strider explore',
+        name: 'Mens Strider Explore',
         image: MensStriderExplore,
         price: 130,
         color: 'Rustic Green',
@@ -76,7 +76,7 @@ export const products = [
     },
     {
         id: 9,
-        name: 'Mens cruiser mid explore',
+        name: 'Mens Cruiser Mid Explore',
         image: MensCruiserMidExplore,
         price: 140,
         color: 'Rustic Green',
@@ -84,7 +84,7 @@ export const products = [
     },
     {
         id: 10,
-        name: 'Mens cruiser',
+        name: 'Mens Cruiser',
         image: MensCruiser,
         price: 100,
         color: 'Blizzard',
