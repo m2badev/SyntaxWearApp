@@ -7,6 +7,7 @@ import galeriaTenisCinza from "../../assets/images/galeria/galeria-tenis-cinza.j
 import styles from "./Gallery.module.css";
 import { Overlay } from "../Overlay";
 import { Button } from "../Button";
+import { Link } from "@tanstack/react-router";
 
 export const Gallery = () => {
   return (
@@ -22,8 +23,14 @@ export const Gallery = () => {
             subtitle="Estilo urbano com atitude"
             className="inset-0 justify-center items-center"
           >
-            <Button variant="secondary">Feminino</Button>
-            <Button variant="secondary">Masculino</Button>
+            <Button variant="secondary">
+              <Link to="/products">Feminino</Link>
+            </Button>
+            
+            <Button variant="secondary">
+              <Link to="/products">Masculino</Link>
+            </Button>
+
           </Overlay>
         </div>
 

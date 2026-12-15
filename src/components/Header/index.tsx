@@ -2,8 +2,9 @@
 import Logo from "@/assets/images/logo/logo.svg";
 import IconUser from "@/assets/images/icons/user.svg";
 import IconAbout from "@/assets/images/icons/about.svg";
-import IconCart from "@/assets/images/icons/cart.svg";
+// import IconCart from "@/assets/images/icons/cart.svg";
 import { Link } from "@tanstack/react-router";
+import { ShoppingCart } from "../ShoppingCart";
 
 export const Header = () => {
   return (
@@ -58,9 +59,13 @@ export const Header = () => {
                 </a>
               </li>
               <li>
-                <a href="#">
+                {/* <Link to="/stores">
                   <img src={IconCart} alt="Ícone de carrinho" />
-                </a>
+                </Link> */}
+                {/* <a href="#">
+                  <img src={IconCart} alt="Ícone de carrinho" />
+                </a> */}
+                <ShoppingCart />
               </li>
             </ul>
           </nav>

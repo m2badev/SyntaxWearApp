@@ -1,3 +1,6 @@
+//
+import { Link } from "@tanstack/react-router";
+//
 const menus = [
   { title: "Masculino", items: ["Casual", "Esporte", "Moderno", "Futurista"] },
   { title: "Feminino", items: ["Casual", "Esporte", "Moderno", "Futurista"] },
@@ -16,12 +19,12 @@ export const MenuItems = () => {
             </li>
             {items.map((item) => (
               <li key={item}>
-                <a
+                <Link
+                  to="/products"
                   className="font-medium hover:text-[#cccccc] transition-colors text-xl"
-                  href="#"
                 >
                   {item}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>
@@ -30,3 +33,8 @@ export const MenuItems = () => {
     </div>
   );
 };
+// End of MenuItems
+/*
+
+
+*/

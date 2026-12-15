@@ -2,9 +2,10 @@
 
 import tenisBranco from "@/assets/images/products/tenis-branco.jpg";
 import tenisCinza from "@/assets/images/products/tenis-cinza.jpg";
-import tenisFuturista from "@/assets/images/products/tenis-futurista.jpg";
 import tenisColorido from "@/assets/images/products/tenis-colorido.jpg";
+import tenisFuturista from "@/assets/images/products/tenis-futurista.jpg";
 import { Button } from "../Button";
+import { Link } from "@tanstack/react-router";
 
 const categories = [
   { name: "Casual", image: tenisBranco },
@@ -25,10 +26,11 @@ export const Categories = () => {
         >
           <div className="absolute inset-0 bg-black/30 rounded-[20px]" />
 
-          <div className="relative">
-            <Button variant="secondary">{category.name}</Button>
+          <div className="relative">            
+            <Button variant="secondary">
+              <Link to="/products">{category.name}</Link>
+            </Button>
           </div>
-
         </div>
       ))}
     </section>
