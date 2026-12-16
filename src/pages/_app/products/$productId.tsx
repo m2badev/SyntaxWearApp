@@ -1,23 +1,30 @@
 //
+import { useContext } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { products } from "../../../mocks/products";
 import { Link } from "@tanstack/react-router";
 import { formatCurrency } from "../../../utils/format-currency";
+import { CartContext } from "../../../contexts/CartContext";
 
 export const Route = createFileRoute("/_app/products/$productId")({
   component: RouteComponent,
 });
 
 function RouteComponent() {
+  const { addToCart } = useContext(CartContext);
+
   const { productId } = Route.useParams();
 
   const filteredProduct = products.find(
     (product) => product.id === Number(productId),
   );
 
+
+  if(!filteredProduct) return; // Cláusula de guarda. Se não existir algum produto, nada aparece
+
   const originalPrice = filteredProduct?.price ?? 0;
   const discountPrice = originalPrice * 0.9;
-  const inInstallmentsPrice = (originalPrice + originalPrice * 0.025) / 4;
+  const inInstallmentsPrice = (originalPrice + originalPrice * 0.015) / 4;
 
   return (
     <>
@@ -78,13 +85,18 @@ function RouteComponent() {
               </div>
             </div>
 
-            <button className="bg-black text-white py-2 px-4 rounded-md cursor-pointer w-full hover:bg-gray-700">
+            <button
+              className="bg-black text-white py-2 px-4 rounded-md cursor-pointer w-full hover:bg-gray-700"
+              onClick={() => addToCart(filteredProduct)}
+            >
               Adicionar ao Carrinho
             </button>
+
           </div>
+          
         </div>
 
-        {/* <h3 className="flex justify-center align-center w-[500px] font-semibold gap-2 bg-primary rounded-2xl pt-2 pb-2 md:pt-2 md:px-2">{filteredProduct?.name}</h3> */}
+        
       </section>
     </>
   );

@@ -4,6 +4,7 @@
 
 import { RouterProvider, createRouter } from "@tanstack/react-router";
 import { routeTree } from "./routeTree.gen";
+import { CartProvider } from "./contexts/CartProvider";
 
 const router = createRouter({ routeTree });
 
@@ -17,7 +18,9 @@ declare module "@tanstack/react-router" {
 function App() {
   return (
     <>
+    <CartProvider>
       <RouterProvider router={router} />
+    </CartProvider>
     </>
   );
 }
