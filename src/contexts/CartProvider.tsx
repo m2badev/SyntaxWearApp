@@ -1,18 +1,29 @@
 import { useState } from "react";
+import { useEffect } from "react";
 import type { Product } from "../interfaces/product";
 import { CartContext } from "./CartContext";
-
 
 interface CartProviderProps {
   children: React.ReactNode;
 }
-
 export interface ProductCart extends Product {
   quantity: number;
 }
 
+const localStorageKey = "@SyntaWear:cart"
+
 export const CartProvider = ({ children }: CartProviderProps) => {
-  const [cart, setCart] = useState<ProductCart[]>([]);
+  const [cart, setCart] = useState<ProductCart[]>(() => {
+    const cartFromLocalStorage = localStorage.getItem(localStorageKey);    
+    return cartFromLocalStorage !== null ? JSON.parse(cartFromLocalStorage) : [];
+  });
+
+  
+  useEffect(() => {    
+    localStorage.setItem(localStorageKey, JSON.stringify(cart))
+  }, [cart])
+
+  
 
   // - adiciona um produto ao carrinho
   function addToCart(product: Product): void {

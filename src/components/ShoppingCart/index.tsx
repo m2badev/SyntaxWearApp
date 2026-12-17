@@ -24,18 +24,31 @@ const productsInCart = [
 export const ShoppingCart = () => {
   const [cartIsOpen, setCartIsOpen] = useState<boolean>(false);
 
-  const { cart, removeFromCart, incrementInCart, decrementInCart } = useContext(CartContext);
+  const { cart, removeFromCart, incrementInCart, decrementInCart } =
+    useContext(CartContext);
 
   console.log("Itens do carrinho:", cart);
 
   return (
     <>
       <button
+        className="relative cursor-pointer"
+        onClick={() => setCartIsOpen(!cartIsOpen)}
+      >
+        <img src={IconCart} alt="Ícone carrinho de compras" />
+        {cart.length > 0 && (
+          <span className="absolute -top-3 -right-2 bg-red-500 text-white rounded-full w-5 h-5 flex items-center justify-center text-xs">
+            {cart.length}
+          </span>
+        )}
+      </button>
+
+      {/* <button
         className="cursor-pointer"
         onClick={() => setCartIsOpen(!cartIsOpen)}
       >
         <img src={IconCart} alt="Ícone carrinho de compras" />
-      </button>
+      </button> */}
 
       {/* { Overlay } */}
       <div

@@ -27,11 +27,11 @@ export const Header = () => {
                   Feminino
                 </Link>
               </li>
-              <li>
+              {/* <li>
                 <Link to="/products">
                   Produtos
                 </Link>
-              </li>
+              </li> */}
               <li>
                 <Link to="/products">
                   Outlet
