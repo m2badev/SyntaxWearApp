@@ -4,11 +4,11 @@ import type { Address } from "../../interfaces/address";
 import { formatCurrency } from "../../utils/format-currency";
 
 const SHIPPING_BY_REGION: Record<string, number> = {
-  Norte: 39.9,
-  Nordeste: 29.9,
-  "Centro-Oeste": 24.9,
-  Sudeste: 14.9,
-  Sul: 19.9,
+  Norte: 44.9,
+  Nordeste: 32.9,
+  "Centro-Oeste": 27.9,
+  Sudeste: 18.9,
+  Sul: 22.9,
 };
 
 export const CEPForm = () => {
@@ -19,6 +19,8 @@ export const CEPForm = () => {
   const onSubmit = async ({ cep }: { cep: string }) => {
     setAddressError(null);
     setAddress(null);
+
+    {/*await new Promise((resolve) => setTimeout(resolve, 1500));*/}
 
     try {
       const response = await fetch(`https://viacep.com.br/ws/${cep}/json/`);
@@ -52,7 +54,9 @@ export const CEPForm = () => {
   return (
     <>
       <form className="flex gap-3" onSubmit={handleSubmit(onSubmit)} noValidate>
+        
         <div className="flex flex-col flex-1">
+
           <input
             type="text"
             placeholder="Insira seu CEP"
@@ -65,6 +69,7 @@ export const CEPForm = () => {
             </span>
           )}
         </div>
+
         <button
           type="submit"
           className="bg-black text-white py-3 px-6 rounded-md cursor-pointer hover:bg-gray-800 disabled:opacity-50"
@@ -72,6 +77,7 @@ export const CEPForm = () => {
         >
           { isSubmitting ? "Calculando..." : "Calcular" }
         </button>
+
       </form>
 
       {addressError && (

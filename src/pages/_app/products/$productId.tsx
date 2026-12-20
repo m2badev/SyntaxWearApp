@@ -5,6 +5,7 @@ import { products } from "../../../mocks/products";
 import { Link } from "@tanstack/react-router";
 import { formatCurrency } from "../../../utils/format-currency";
 import { CartContext } from "../../../contexts/CartContext";
+import { CEPForm } from "../../../components/CEPForm";
 
 export const Route = createFileRoute("/_app/products/$productId")({
   component: RouteComponent,
@@ -71,7 +72,8 @@ function RouteComponent() {
               </p>
 
               <div className="w-full">
-                <form className="flex gap-2">
+
+                {/* <form className="flex gap-2">
                   <input
                     type="text"
                     placeholder="Insira seu CEP"
@@ -81,7 +83,17 @@ function RouteComponent() {
                   <button className="bg-black text-white py-2 px-9 rounded-md cursor-pointer hover:bg-gray-600">
                     Calcular
                   </button>
-                </form>
+                </form> */}
+
+                
+                <CEPForm />
+                {/*
+                
+                
+                
+                
+                */}
+
               </div>
             </div>
 
