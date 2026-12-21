@@ -7,9 +7,12 @@ import galeriaTenisCinza from "../../assets/images/galeria/galeria-tenis-cinza.j
 import styles from "./Gallery.module.css";
 import { Overlay } from "../Overlay";
 import { Button } from "../Button";
-import { Link } from "@tanstack/react-router";
+import { useRouter } from "@tanstack/react-router";
+// import { Link } from "@tanstack/react-router";
 
 export const Gallery = () => {
+  const router = useRouter();
+
   return (
     <div className="container">
       <div className={styles.galleryGrid}>
@@ -23,14 +26,29 @@ export const Gallery = () => {
             subtitle="Estilo urbano com atitude"
             className="inset-0 justify-center items-center"
           >
-            <Button variant="secondary">
-              <Link to="/products">Feminino</Link>
-            </Button>
-            
-            <Button variant="secondary">
-              <Link to="/products">Masculino</Link>
+            <Button
+              variant="secondary"
+              onClick={() =>
+                router.navigate({
+                  to: "/products/category/$category",
+                  params: { category: "Feminino" },
+                })
+              }
+            >Feminino
+              {/* <Link to="/products">Feminino</Link> */}
             </Button>
 
+            <Button
+              variant="secondary"
+              onClick={() =>
+                router.navigate({
+                  to: "/products/category/$category",
+                  params: { category: "Masculino" },
+                })
+              }
+            >Masculino
+              {/* <Link to="/products">Masculino</Link> */}
+            </Button>
           </Overlay>
         </div>
 

@@ -20,8 +20,22 @@ function RouteComponent() {
     (product) => product.id === Number(productId),
   );
 
-
-  if(!filteredProduct) return; // Cláusula de guarda. Se não existir algum produto, nada aparece
+  // Cláusula de guarda. Se não existir algum produto, nada aparece
+  if (!filteredProduct)
+    return (
+      <section className="container text-center text-black mt-4 mb-2 pt-32 pb-4 md:pt-32 md:px-4 min-h-[90vh] flex flex-col align-center">
+        <h1 className="text-3xl font-bold mb-4">Nenhum produto encontrado.</h1>
+        <p className="text-2xl mb-6">
+          O produto que você está procurando não existe ou foi removido
+        </p>
+        <Link
+          to="/products"
+          className="text-accent hover:text-accent-hover underline text-2xl mb-2"
+        >
+          Voltar para Produtos
+        </Link>
+      </section>
+    );
 
   const originalPrice = filteredProduct?.price ?? 0;
   const discountPrice = originalPrice * 0.9;
@@ -72,7 +86,6 @@ function RouteComponent() {
               </p>
 
               <div className="w-full">
-
                 {/* <form className="flex gap-2">
                   <input
                     type="text"
@@ -85,7 +98,6 @@ function RouteComponent() {
                   </button>
                 </form> */}
 
-                
                 <CEPForm />
                 {/*
                 
@@ -93,7 +105,6 @@ function RouteComponent() {
                 
                 
                 */}
-
               </div>
             </div>
 
@@ -103,12 +114,8 @@ function RouteComponent() {
             >
               Adicionar ao Carrinho
             </button>
-
           </div>
-          
         </div>
-
-        
       </section>
     </>
   );

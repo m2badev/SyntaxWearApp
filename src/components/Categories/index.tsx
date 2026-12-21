@@ -1,20 +1,13 @@
 // Categories index.tsx
-
-import tenisBranco from "@/assets/images/products/tenis-branco.jpg";
-import tenisCinza from "@/assets/images/products/tenis-cinza.jpg";
-import tenisColorido from "@/assets/images/products/tenis-colorido.jpg";
-import tenisFuturista from "@/assets/images/products/tenis-futurista.jpg";
+import { categories } from "../../mocks/categories";
 import { Button } from "../Button";
-import { Link } from "@tanstack/react-router";
-
-const categories = [
-  { name: "Casual", image: tenisBranco },
-  { name: "Esporte", image: tenisCinza },
-  { name: "Moderno", image: tenisColorido },
-  { name: "Futurista", image: tenisFuturista },
-];
+import { useRouter } from "@tanstack/react-router";
+//import { Link } from "@tanstack/react-router";
 
 export const Categories = () => {
+
+  const router = useRouter();
+
   return (
     <section className="container flex gap-2 lg:grid lg:grid-cols-4 lg:gap-2 mb-6 overflow-x-auto scrollbar-hide snap-x snap-mandatory">
       {categories.map((category, index) => (
@@ -26,9 +19,14 @@ export const Categories = () => {
         >
           <div className="absolute inset-0 bg-black/30 rounded-[20px]" />
 
-          <div className="relative">            
-            <Button variant="secondary">
-              <Link to="/products">{category.name}</Link>
+          <div className="relative">
+            <Button
+              variant="secondary"
+              onClick={() =>
+                router.navigate({ to: "/products/category/$category", params : { category: category.name.toLowerCase() } })
+              }
+            >
+              {category.name}
             </Button>
           </div>
         </div>
@@ -37,4 +35,5 @@ export const Categories = () => {
   );
 };
 
+//  {/* <Link to="/products">{category.name}</Link> */}
 // End of Categories index.tsx

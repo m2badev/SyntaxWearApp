@@ -4,12 +4,14 @@ interface ButtonProps {
   children: React.ReactNode;
   variant?: "primary" | "secondary";
   size?: "sm" | "md" | "lg";
+  onClick?: () => void;
 }
 
 export const Button = ({
   children,
   variant = "primary",
   size = "md",
+  onClick
 }: ButtonProps) => {
   const buttonStyles = {
     base: "flex justify-center items-center gap-2 text-nowrap leading-none hover:cursor-pointer transition-colors duration-500 font-medium rounded-full border-2 border-white transition px-1.5 py-2",
@@ -26,7 +28,7 @@ export const Button = ({
 
   const className = `${buttonStyles.base} ${buttonStyles.variant[variant]} ${buttonStyles.size[size]}`;
 
-  return <button className={className}>{children}</button>;
+  return <button className={className} onClick={onClick}>{children}</button>;
 };
 
 // End of Component Button index.tsx
