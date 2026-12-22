@@ -7,6 +7,11 @@ import { Logo } from "../../components/Logo";
 
 export const Route = createFileRoute("/_auth/sign-in")({
   component: RouteComponent,
+  head: () => ({
+    meta: [
+      { title: 'Acesse sua conta na SyntaxWear.'}
+    ]
+  })
 });
 
 function RouteComponent() {

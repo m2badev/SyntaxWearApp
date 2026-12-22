@@ -52,9 +52,12 @@ export const Header = () => {
                 <MenuMobile navLinks={navLinks}/>
               </li>
               <li className="hidden lg:block">
-                <a href="/sign-in">
+                <Link to="/sign-in">
+                  <img src={IconUser} alt="Ícone de Login" />
+                </Link>
+                {/* <a href="/sign-in">
                   <img src={IconUser} alt="Ícone de login" />
-                </a>
+                </a> */}
               </li>
               <li className="hidden lg:block">
                 <Link to="/about">

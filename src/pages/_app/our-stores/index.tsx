@@ -5,6 +5,11 @@ import OurStoresImg2 from "@/assets/images/lojas/loja-2.png";
 
 export const Route = createFileRoute("/_app/our-stores/")({
   component: RouteComponent,
+  head: () => ({
+    meta: [
+      { title: 'Lojas - SyntaxWear - (by M2BAdev)'}
+    ]
+  })
 });
 
 function RouteComponent() {

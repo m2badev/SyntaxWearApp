@@ -9,6 +9,18 @@ import { CEPForm } from "../../../components/CEPForm";
 
 export const Route = createFileRoute("/_app/products/$productId")({
   component: RouteComponent,
+  head: ({ params }) => {
+    console.log(params);
+    const filteredProduct = products.find(
+      (product) => product.id === Number(params.productId),
+    );
+
+    const title = filteredProduct
+      ? `${filteredProduct.name} - Produtos - SyntaxWear (by M2BAdev)`
+      : `Produto não encontrato - SyntaxWear`;
+
+    return { meta: [{ title }] };
+  },
 });
 
 function RouteComponent() {

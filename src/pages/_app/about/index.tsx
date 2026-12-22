@@ -3,6 +3,11 @@ import bannerAbout from "@/assets/images/banners/about.jpg";
 
 export const Route = createFileRoute("/_app/about/")({
   component: RouteComponent,
+  head: () => ({
+    meta: [
+      { title: 'Sobre Nós - SyntaxWear - (by M2BAdev)'}
+    ]
+  })
 });
 
 function RouteComponent() {

@@ -10,6 +10,11 @@ import { Link } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/_auth/sign-up")({
   component: RouteComponent,
+  head: () => ({
+    meta: [
+      { title: 'Realize agora seu cadastro na SyntaxWear!'}
+    ]
+  })
 });
 
 function RouteComponent() {
