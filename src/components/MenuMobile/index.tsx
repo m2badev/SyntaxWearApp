@@ -28,7 +28,7 @@ export const MenuMobile = ({ navLinks }: MenuMobileProps) => {
       >
         {/* { Drawer } */}
         <div
-          className={`${menuIsOpen ? "translate-x-0" : "-translate-x-full"} absolute top-0 bottom-0 bg-white pt-6 transition-all duration-500 ease-in-out w-full`}
+          className={`${menuIsOpen ? "translate-x-0" : "-translate-x-full"} absolute top-0 bottom-0 bg-white pt-6 transition-all duration-700 ease-in-out w-full`}
           onClick={(e) => e.stopPropagation()}
         >
           <header className="bg-black py-5 px-5 text-white">

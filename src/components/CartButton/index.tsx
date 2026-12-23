@@ -1,12 +1,12 @@
-import IconCart from "@/assets/images/icon-cart.png";
+import IconCart from "@/assets/images/icons/cart.svg";
 import { useContext } from "react";
 import { CartContext } from "../../contexts/CartContext";
 
-interface CardButtonProps {
-    onClick?: () => void;
+interface CartButtonProps {
+  onClick?: () => void;
 }
 
-export const CartButton = ({ onClick }: CardButtonProps) => {
+export const CartButton = ({ onClick }: CartButtonProps) => {
   const { cart } = useContext(CartContext);
 
   return (
@@ -23,3 +23,6 @@ export const CartButton = ({ onClick }: CardButtonProps) => {
     </button>
   );
 };
+/*
+
+*/

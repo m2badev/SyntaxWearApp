@@ -3,9 +3,10 @@ import Logo from "@/assets/images/logo/logo.svg";
 import IconUser from "@/assets/images/icons/user.svg";
 import IconAbout from "@/assets/images/icons/about.svg";
 import { Link } from "@tanstack/react-router";
+import { useState } from "react";
 import { MenuMobile } from "../MenuMobile";
-import { ShoppingCart } from "../ShoppingCart";
-
+import { CartDrawer } from "../CartDrawer";
+import { CartButton } from "../CartButton";
 
 export interface NavLink {
   name: string;
@@ -19,6 +20,9 @@ const navLinks: NavLink[] = [
 ]
 
 export const Header = () => {
+
+  const [cartIsOpen, setCartIsOpen] = useState<boolean>(false);
+
   return (
     <div className="relative">
       <header className="fixed top-2 left-0 right-0 z-4 mx-4">
@@ -62,7 +66,8 @@ export const Header = () => {
                 </Link>
               </li>
               <li>                
-                <ShoppingCart />
+                
+                <CartButton onClick={() => setCartIsOpen(true) } />
               </li>
             </ul>
           </nav>
@@ -70,6 +75,9 @@ export const Header = () => {
         </div>
 
       </header>
+      
+      <CartDrawer isOpen={cartIsOpen} onClose={() => setCartIsOpen(false)} />
+
     </div>
   );
 };
