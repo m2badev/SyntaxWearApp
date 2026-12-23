@@ -16,7 +16,7 @@ export const Button = ({
   const buttonStyles = {
     base: "flex justify-center items-center gap-2 text-nowrap leading-none hover:cursor-pointer transition-colors duration-500 font-medium rounded-full border-2 border-white transition px-1.5 py-2",
     variant: {
-      primary: "bg-white text-[#6329A2] hover:bg-gray-200 hover:text-green-700",
+      primary: "bg-white text-primary hover:bg-gray-200 hover:text-green-700",
       secondary: "bg-transparent text-white hover:bg-white hover:text-black",
     },
     size: {

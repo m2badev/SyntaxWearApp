@@ -15,6 +15,7 @@ import { Route as AuthSignInRouteImport } from './pages/_auth/sign-in'
 import { Route as AuthSignUpRouteImport } from './pages/_auth/sign-up'
 import { Route as AppAboutIndexRouteImport } from './pages/_app/about/index'
 import { Route as AppOurStoresIndexRouteImport } from './pages/_app/our-stores/index'
+import { Route as AppPerguntasIndexRouteImport } from './pages/_app/perguntas/index'
 import { Route as AppProductsIndexRouteImport } from './pages/_app/products/index'
 import { Route as AppProductsProductIdRouteImport } from './pages/_app/products/$productId'
 import { Route as AppProductsCategoryCategoryRouteImport } from './pages/_app/products/category/$category'
@@ -48,6 +49,11 @@ const AppOurStoresIndexRoute = AppOurStoresIndexRouteImport.update({
   path: '/our-stores/',
   getParentRoute: () => AppRoute,
 } as any)
+const AppPerguntasIndexRoute = AppPerguntasIndexRouteImport.update({
+  id: '/perguntas/',
+  path: '/perguntas/',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppProductsIndexRoute = AppProductsIndexRouteImport.update({
   id: '/products/',
   path: '/products/',
@@ -72,6 +78,7 @@ export interface FileRoutesByFullPath {
   '/products/$productId': typeof AppProductsProductIdRoute
   '/about/': typeof AppAboutIndexRoute
   '/our-stores/': typeof AppOurStoresIndexRoute
+  '/perguntas/': typeof AppPerguntasIndexRoute
   '/products/': typeof AppProductsIndexRoute
   '/products/category/$category': typeof AppProductsCategoryCategoryRoute
 }
@@ -82,6 +89,7 @@ export interface FileRoutesByTo {
   '/products/$productId': typeof AppProductsProductIdRoute
   '/about': typeof AppAboutIndexRoute
   '/our-stores': typeof AppOurStoresIndexRoute
+  '/perguntas': typeof AppPerguntasIndexRoute
   '/products': typeof AppProductsIndexRoute
   '/products/category/$category': typeof AppProductsCategoryCategoryRoute
 }
@@ -94,6 +102,7 @@ export interface FileRoutesById {
   '/_app/products/$productId': typeof AppProductsProductIdRoute
   '/_app/about/': typeof AppAboutIndexRoute
   '/_app/our-stores/': typeof AppOurStoresIndexRoute
+  '/_app/perguntas/': typeof AppPerguntasIndexRoute
   '/_app/products/': typeof AppProductsIndexRoute
   '/_app/products/category/$category': typeof AppProductsCategoryCategoryRoute
 }
@@ -106,6 +115,7 @@ export interface FileRouteTypes {
     | '/products/$productId'
     | '/about/'
     | '/our-stores/'
+    | '/perguntas/'
     | '/products/'
     | '/products/category/$category'
   fileRoutesByTo: FileRoutesByTo
@@ -116,6 +126,7 @@ export interface FileRouteTypes {
     | '/products/$productId'
     | '/about'
     | '/our-stores'
+    | '/perguntas'
     | '/products'
     | '/products/category/$category'
   id:
@@ -127,6 +138,7 @@ export interface FileRouteTypes {
     | '/_app/products/$productId'
     | '/_app/about/'
     | '/_app/our-stores/'
+    | '/_app/perguntas/'
     | '/_app/products/'
     | '/_app/products/category/$category'
   fileRoutesById: FileRoutesById
@@ -181,6 +193,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppOurStoresIndexRouteImport
       parentRoute: typeof AppRoute
     }
+    '/_app/perguntas/': {
+      id: '/_app/perguntas/'
+      path: '/perguntas'
+      fullPath: '/perguntas/'
+      preLoaderRoute: typeof AppPerguntasIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/_app/products/': {
       id: '/_app/products/'
       path: '/products'
@@ -210,6 +229,7 @@ interface AppRouteChildren {
   AppProductsProductIdRoute: typeof AppProductsProductIdRoute
   AppAboutIndexRoute: typeof AppAboutIndexRoute
   AppOurStoresIndexRoute: typeof AppOurStoresIndexRoute
+  AppPerguntasIndexRoute: typeof AppPerguntasIndexRoute
   AppProductsIndexRoute: typeof AppProductsIndexRoute
   AppProductsCategoryCategoryRoute: typeof AppProductsCategoryCategoryRoute
 }
@@ -219,6 +239,7 @@ const AppRouteChildren: AppRouteChildren = {
   AppProductsProductIdRoute: AppProductsProductIdRoute,
   AppAboutIndexRoute: AppAboutIndexRoute,
   AppOurStoresIndexRoute: AppOurStoresIndexRoute,
+  AppPerguntasIndexRoute: AppPerguntasIndexRoute,
   AppProductsIndexRoute: AppProductsIndexRoute,
   AppProductsCategoryCategoryRoute: AppProductsCategoryCategoryRoute,
 }

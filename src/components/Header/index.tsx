@@ -54,14 +54,11 @@ export const Header = () => {
               <li className="hidden lg:block">
                 <Link to="/sign-in">
                   <img src={IconUser} alt="Ícone de Login" />
-                </Link>
-                {/* <a href="/sign-in">
-                  <img src={IconUser} alt="Ícone de login" />
-                </a> */}
+                </Link>                
               </li>
               <li className="hidden lg:block">
-                <Link to="/about">
-                  <img src={IconAbout} alt="Ícone de sobre" />
+                <Link to="/perguntas">
+                  <img src={IconAbout} alt="Ícone Perguntas Frequentes" />
                 </Link>
               </li>
               <li>                

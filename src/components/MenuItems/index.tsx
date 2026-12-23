@@ -21,7 +21,7 @@ export const MenuItems = () => {
               <li key={item}>
                 <Link
                   to="/products"
-                  className="font-medium hover:text-[#cccccc] transition-colors text-xl"
+                  className="font-medium hover:text-text-tertiary transition-colors text-xl"
                 >
                   {item}
                 </Link>

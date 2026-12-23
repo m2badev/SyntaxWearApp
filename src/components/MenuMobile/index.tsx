@@ -41,7 +41,7 @@ export const MenuMobile = ({ navLinks }: MenuMobileProps) => {
             </nav>
           </header>
 
-          <ul className="p-4 overflow-y-auto scrollbar-hide h-[calc(100%_-_140px)] flex flex-col gap-3">
+          <ul className="p-4 overflow-y-auto scrollbar-hide h-[calc(100%-140px)] flex flex-col gap-3">
             {navLinks.map((link) => (
               <Link
                 to={link.href}
@@ -57,6 +57,9 @@ export const MenuMobile = ({ navLinks }: MenuMobileProps) => {
             </li>
             <li>
               <Link to="/about" onClick={() => setMenuIsOpen(!menuIsOpen)}>Sobre</Link>
+            </li>
+            <li>
+              <Link to="/perguntas" onClick={() => setMenuIsOpen(!menuIsOpen)}>Perguntas Frequentes</Link>
             </li>
           </ul>
         </div>
